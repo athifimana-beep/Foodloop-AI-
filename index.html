@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodLoop AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f0f7f2;
+  color: #183b2a;
+}
+
+header {
+  background: #116b45;
+  color: white;
+  padding: 25px 18px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 30px;
+}
+
+header p {
+  margin-bottom: 0;
+}
+
+.container {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 15px;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 16px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 15px #0000000d;
+}
+
+h2 {
+  color: #116b45;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 10px;
+  border-radius: 9px;
+  font-size: 16px;
+}
+
+input, select {
+  border: 1px solid #cbd8cf;
+  background: white;
+}
+
+button {
+  background: #138451;
+  color: white;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  background: #0b5936;
+}
+
+#result {
+  display: none;
+  background: #e8f7ed;
+  padding: 17px;
+  border-radius: 12px;
+  margin-top: 18px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #587363;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌱 FoodLoop AI</h1>
+  <p>Smart Food Management & Waste Reduction Agent</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>Welcome to FoodLoop AI</h2>
+    <p>
+      Your intelligent food management assistant.
+      Reduce food waste and make smarter decisions.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>🤖 AI Food Assistant</h2>
+    <p>Enter your food information below.</p>
+
+    <label>Food Name</label>
+    <input id="food" placeholder="Example: Rice, Milk, Vegetables">
+
+    <label>Quantity</label>
+    <input id="quantity" type="number"
+    min="0.1" step="0.1" placeholder="Enter quantity">
+
+    <label>Food Unit</label>
+    <select id="unit">
+      <option value="kg">Kilograms</option>
+      <option value="litres">Litres</option>
+      <option value="pieces">Pieces</option>
+      <option value="packets">Packets</option>
+    </select>
+
+    <label>Expiry Date</label>
+    <input id="expiry" type="date">
+
+    <button onclick="analyzeFood()">
+      🤖 Analyze My Food
+    </button>
+
+    <div id="result"></div>
+  </div>
+
+  <div class="card">
+    <h2>🌍 Our Mission</h2>
+    <p>
+      Reduce food waste, encourage responsible
+      consumption and connect communities through
+      smarter food management.
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  FoodLoop AI © 2026
+  <p>Technology for a Better Future 🌱</p>
+</footer>
+
+<script>
+
+function analyzeFood() {
+
+  const food = document.getElementById("food").value.trim();
+  const quantity = Number(document.getElementById("quantity").value);
+  const unit = document.getElementById("unit").value;
+  const expiry = document.getElementById("expiry").value;
+  const result = document.getElementById("result");
+
+  if (!food || !expiry || !Number.isFinite(quantity) || quantity <= 0) {
+    alert("Please enter valid food information.");
+    return;
+  }
+
+  const today = new Date();
+  today.setHours(0,0,0,0);
+
+  const expiryDate = new Date(expiry + "T00:00:00");
+  const days = Math.ceil(
+    (expiryDate - today) / (1000 * 60 * 60 * 24)
+  );
+
+  let advice = "";
+
+  if (days < 0) {
+    advice = "⚠️ This food is past its entered expiry date. Do not consume it based on this tool. Check the food safety guidance and discard it if unsafe.";
+  }
+  else if (days === 0) {
+    advice = "⚠️ The entered date is today. Check the label and food condition carefully. Follow safe storage and food handling guidance.";
+  }
+  else if (days <= 3) {
+    advice = "🟠 Priority: This food has a short remaining date. Check that it is safe, plan to use it soon, or consider safe sharing.";
+  }
+  else {
+    advice = "🟢 There is more time before the entered date. Store it correctly and plan its use.";
+  }
+
+  result.style.display = "block";
+
+  result.innerHTML = `
+    <h3>🤖 FoodLoop Agent Report</h3>
+    <strong>Food:</strong> ${escapeHTML(food)}<br>
+    <strong>Quantity:</strong> ${quantity} ${unit}<br>
+    <strong>Days until entered date:</strong> ${days}<br><br>
+    <strong>Agent Analysis:</strong><br>
+    ${advice}<br><br>
+    <strong>Recommended Action:</strong><br>
+    Plan meals, store food safely and avoid unnecessary waste.
+  `;
+}
+
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    }[char];
+  });
+}
+
+</script>
+
+</body>
+</html>
