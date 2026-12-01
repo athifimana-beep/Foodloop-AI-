@@ -256,7 +256,7 @@ async function askFoodLoop() {
 
   } catch (error) {
     result.textContent =
-      "Unable to connect to FoodLoop AI. Please try again.";
+      "FoodLoop Error: " + error.message;
   }
 }
 
