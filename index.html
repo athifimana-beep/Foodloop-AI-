@@ -220,7 +220,46 @@ function escapeHTML(value) {
     }[char];
   });
 }
+function askFoodLoop() {
+  const message = document.getElementById("foodMessage").value.trim();
+  const output = document.getElementById("chatResult");
 
+  if (!message) {
+    alert("Please enter your food information.");
+    return;
+  }
+
+  const text = message.toLowerCase();
+  const advice = [];
+
+  if (text.includes("rice")) {
+    advice.push("🍚 Rice: Store in a clean, dry, airtight container.");
+  }
+
+  if (text.includes("milk")) {
+    advice.push("🥛 Milk: Keep refrigerated and follow package instructions.");
+  }
+
+  if (text.includes("tomato")) {
+    advice.push("🍅 Tomatoes: Check freshness and store appropriately.");
+  }
+
+  if (text.includes("bread")) {
+    advice.push("🍞 Bread: Store according to package instructions.");
+  }
+
+  if (advice.length === 0) {
+    advice.push("Check food freshness, expiry labels and storage instructions.");
+  }
+
+  output.style.display = "block";
+  output.textContent =
+    "🌱 FoodLoop Smart Assistant\n\n" +
+    "Your message: " + message + "\n\n" +
+    "Recommendations:\n\n" +
+    advice.join("\n\n") +
+    "\n\nSuggested Action:\nPlan meals, store food safely and reduce unnecessary waste.";
+}
 </script>
 
 </body>
