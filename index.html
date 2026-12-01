@@ -284,5 +284,30 @@ function askFoodLoop() {
 
   <div id="mealResult" style="white-space:pre-line;margin-top:15px;"></div>
 </section>
+<section style="background:#e3f2fd;padding:20px;border-radius:15px;margin:20px;">
+  <h2>🤝 FoodLoop AI Donation Matcher</h2>
+  <p>Share extra food and help reduce food waste!</p>
+
+  <input id="donationFood" type="text"
+    placeholder="Food name (e.g. Rice)"
+    style="width:95%;padding:12px;margin:5px;">
+
+  <input id="donationQuantity" type="text"
+    placeholder="Quantity (e.g. 2 kg)"
+    style="width:95%;padding:12px;margin:5px;">
+
+  <input id="donationLocation" type="text"
+    placeholder="General area (e.g. Sainthamaruthu)"
+    style="width:95%;padding:12px;margin:5px;">
+
+  <button onclick="matchDonation()"
+    style="padding:12px;margin-top:10px;">
+    Find Donation Match
+  </button>
+
+  <div id="donationResult"
+    style="white-space:pre-line;margin-top:15px;"></div>
+</section>
+
 </body>
 </html>
