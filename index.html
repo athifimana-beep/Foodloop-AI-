@@ -1,4 +1,4 @@
-
+ 
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -262,37 +262,8 @@ async function askFoodLoop() {
 
   
 
-  const text = message.toLowerCase();
-  const advice = [];
-
-  if (text.includes("rice")) {
-    advice.push("🍚 Rice: Store in a clean, dry, airtight container.");
-  }
-
-  if (text.includes("milk")) {
-    advice.push("🥛 Milk: Keep refrigerated and follow package instructions.");
-  }
-
-  if (text.includes("tomato")) {
-    advice.push("🍅 Tomatoes: Check freshness and store appropriately.");
-  }
-
-  if (text.includes("bread")) {
-    advice.push("🍞 Bread: Store according to package instructions.");
-  }
-
-  if (advice.length === 0) {
-    advice.push("Check food freshness, expiry labels and storage instructions.");
-  }
-
-  output.style.display = "block";
-  output.textContent =
-    "🌱 FoodLoop Smart Assistant\n\n" +
-    "Your message: " + message + "\n\n" +
-    "Recommendations:\n\n" +
-    advice.join("\n\n") +
-    "\n\nSuggested Action:\nPlan meals, store food safely and reduce unnecessary waste.";
-}function matchDonation() {
+  
+function matchDonation() {
   const food = document.getElementById("donationFood").value.trim();
   const quantity = document.getElementById("donationQuantity").value.trim();
   const location = document.getElementById("donationLocation").value.trim();
@@ -311,6 +282,7 @@ async function askFoodLoop() {
     "\n\n🌱 Your food donation has been added to this demo report." +
     "\n\nNext step: Connect with a verified local food donation organisation.";
 }
+  
 </script>
 <section style="background:#e8f5e9;padding:20px;border-radius:15px;margin:20px;">
   <h2>🤖 FoodLoop Smart Assistant</h2>
