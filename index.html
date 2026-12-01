@@ -220,14 +220,45 @@ function escapeHTML(value) {
     }[char];
   });
 }
-function askFoodLoop() {
-  const message = document.getElementById("foodMessage").value.trim();
-  const output = document.getElementById("chatResult");
+
+async function askFoodLoop() {
+  const input = document.getElementById("foodMessage");
+  const result = document.getElementById("chatResult");
+  const message = input.value.trim();
 
   if (!message) {
-    alert("Please enter your food information.");
+    result.textContent = "Please enter a question!";
     return;
   }
+
+  result.textContent = "🤖 FoodLoop AI is thinking...";
+
+  try {
+    const response = await fetch(
+      "https://foodloop-ai-brain.athifimana.workers.dev",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ message: message })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "AI service error");
+    }
+
+    result.textContent = "🤖 FoodLoop AI:\n" + data.answer;
+
+  } catch (error) {
+    result.textContent =
+      "Unable to connect to FoodLoop AI. Please try again.";
+  }
+}
+  
 
   const text = message.toLowerCase();
   const advice = [];
