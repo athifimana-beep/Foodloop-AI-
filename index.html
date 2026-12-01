@@ -259,6 +259,24 @@ function askFoodLoop() {
     "Recommendations:\n\n" +
     advice.join("\n\n") +
     "\n\nSuggested Action:\nPlan meals, store food safely and reduce unnecessary waste.";
+}function matchDonation() {
+  const food = document.getElementById("donationFood").value.trim();
+  const quantity = document.getElementById("donationQuantity").value.trim();
+  const location = document.getElementById("donationLocation").value.trim();
+  const result = document.getElementById("donationResult");
+
+  if (!food || !quantity || !location) {
+    result.textContent = "Please fill in all fields.";
+    return;
+  }
+
+  result.textContent =
+    "🤝 FoodLoop Donation Match\n\n" +
+    "Food: " + food +
+    "\nQuantity: " + quantity +
+    "\nArea: " + location +
+    "\n\n🌱 Your food donation has been added to this demo report." +
+    "\n\nNext step: Connect with a verified local food donation organisation.";
 }
 </script>
 <section style="background:#e8f5e9;padding:20px;border-radius:15px;margin:20px;">
