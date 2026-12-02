@@ -1,5 +1,7 @@
  
-<!DOCTYPE html>
+    </button>
+
+    const data = await resp<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -136,7 +138,6 @@ footer {
 
     <button onclick="analyzeFood()">
       🤖 Analyze My Food
-    </button>
 
     <div id="result"></div>
   </div>
@@ -222,6 +223,7 @@ function escapeHTML(value) {
 }
 
 
+
 async function askFoodLoop() {
   const input = document.getElementById("foodMessage");
   const result = document.getElementById("chatResult");
@@ -255,11 +257,10 @@ async function askFoodLoop() {
     result.textContent = "🤖 FoodLoop AI:\n" + data.answer;
 
   } catch (error) {
-    result.textContent =
-      "FoodLoop Error: " + error.message;
+    result.textContent = "FoodLoop Error: " + error.message;
   }
-}
-
+  }
+ 
   
 
   
